@@ -21,7 +21,7 @@ void Gint_env_gamma::cal_env_band(const int iband)
 {
     ModuleBase::TITLE("Gint", "cal_gint_env");
     ModuleBase::timer::start("Gint", "cal_gint_env");
-    const auto &layout = gint_info_->layout();
+    const GintSlabLayout &layout = gint_info_->layout();
     const bool redistribute = layout.needs_transfer();
     const int points = gint_info_->get_local_mgrid_num();
     std::vector<double> local(redistribute ? points : 0);

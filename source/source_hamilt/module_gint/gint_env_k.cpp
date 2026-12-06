@@ -31,10 +31,10 @@ void Gint_env_k::cal_env_band(const int iband)
     ModuleBase::TITLE("Gint", "cal_gint_env");
     ModuleBase::timer::start("Gint", "cal_gint_env");
     const int local_mgrid_num = gint_info_->get_local_mgrid_num();
-    const auto &layout = gint_info_->layout();
+    const GintSlabLayout &layout = gint_info_->layout();
     const bool redistribute = layout.needs_transfer();
     std::vector<std::complex<double>> local(redistribute ? npol_ * local_mgrid_num : 0);
-    auto *values = redistribute ? local.data() : wfc_;
+    std::complex<double> *values = redistribute ? local.data() : wfc_;
     std::fill_n(values, npol_ * local_mgrid_num, std::complex<double>{});
     const std::complex<double> *wfc_gint_band =
         wfc_gint_.empty() ? nullptr : wfc_gint_.data() + iband * gint_info_->get_lgd();

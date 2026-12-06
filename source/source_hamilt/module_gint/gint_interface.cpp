@@ -53,7 +53,7 @@ class InputFields
   public:
     InputFields(const std::vector<const double *> &fft, size_t count) : fft_(fft)
     {
-        const auto &layout = Gint::get_gint_info().layout();
+        const GintSlabLayout &layout = Gint::get_gint_info().layout();
         if (layout.needs_transfer())
         {
             buffers_.resize(count);
@@ -81,7 +81,7 @@ class OutputFields
         {
             const int points = info_.get_local_mgrid_num();
             buffers_.resize(count);
-            for (auto &buffer : buffers_)
+            for (std::vector<double> &buffer : buffers_)
             {
                 buffer.resize(points);
                 local_.push_back(buffer.data());
@@ -133,7 +133,7 @@ void cal_gint_vl(std::vector<const double *> vr_eff, HContainer<std::complex<dou
 
 void cal_gint_vl_metagga(const double *vr_eff, const double *vfork, HContainer<double> *hR)
 {
-    const auto &layout = Gint::get_gint_info().layout();
+    const GintSlabLayout &layout = Gint::get_gint_info().layout();
     std::vector<double> vr_eff_storage;
     std::vector<double> vfork_storage;
     vr_eff = layout.from_fft(vr_eff, vr_eff_storage);
@@ -158,7 +158,7 @@ void cal_gint_rho(
     double **rho,
     bool is_dm_symm)
 {
-    const auto &info = Gint::get_gint_info();
+    const GintInfo &info = Gint::get_gint_info();
     OutputFields local_rho(rho, nspin, info);
 
 #ifdef __CUDA
@@ -182,7 +182,7 @@ void cal_gint_drho(
     double **drho_y,
     double **drho_z)
 {
-    const auto &info = Gint::get_gint_info();
+    const GintInfo &info = Gint::get_gint_info();
     OutputFields local_drho_x(drho_x, nspin, info);
     OutputFields local_drho_y(drho_y, nspin, info);
     OutputFields local_drho_z(drho_z, nspin, info);
@@ -197,7 +197,7 @@ void cal_gint_drho(
 
 void cal_gint_tau(const std::vector<HContainer<double> *> &dm_vec, const int nspin, double **tau)
 {
-    const auto &info = Gint::get_gint_info();
+    const GintInfo &info = Gint::get_gint_info();
     OutputFields local_tau(tau, nspin, info);
 
 #ifdef __CUDA
